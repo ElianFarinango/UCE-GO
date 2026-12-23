@@ -1,151 +1,63 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prueba de Despliegue - Vercel</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-hover: #0ea5e9;
-      --success: #22c55e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: var(--bg);
-      color: var(--text);
-      padding: 1rem;
-    }
-
-    .card {
-      background-color: var(--card);
-      border: 1px solid #334155;
-      border-radius: 16px;
-      padding: 2.5rem 2rem;
-      max-width: 440px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(34, 197, 94, 0.15);
-      color: var(--success);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 1.25rem;
-    }
-
-    .dot {
-      width: 8px;
-      height: 8px;
-      background-color: var(--success);
-      border-radius: 50%;
-    }
-
-    h1 {
-      font-size: 1.75rem;
-      margin-bottom: 0.75rem;
-    }
-
-    p {
-      color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 1.75rem;
-      font-size: 0.95rem;
-    }
-
-    button {
-      background-color: var(--accent);
-      color: #0f172a;
-      border: none;
-      padding: 0.75rem 1.5rem;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background-color 0.2s, transform 0.1s;
-    }
-
-    button:hover {
-      background-color: var(--accent-hover);
-    }
-
-    button:active {
-      transform: scale(0.97);
-    }
-
-    .info {
-      margin-top: 1.5rem;
-      padding-top: 1.25rem;
-      border-top: 1px solid #334155;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    #contador {
-      color: var(--text);
-      font-weight: 600;
-    }
-  </style>
+  <title>Panel de Prueba - Vercel</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <main class="card">
-    <div class="badge">
-      <span class="dot"></span>
-      Despliegue activo
-    </div>
-    <h1>¡Hola desde Vercel!</h1>
-    <p>
-      Si estás viendo esto con estilos y el botón responde, tu HTML, CSS y JavaScript se desplegaron correctamente.
-    </p>
-    <button id="btn-test" type="button">Probar JavaScript</button>
-    <div class="info">
-      <p>Clics registrados: <span id="contador">0</span></p>
-      <p id="hora" style="margin-bottom: 0; margin-top: 0.4rem;"></p>
-    </div>
-  </main>
+  <div class="container">
+    <header class="header">
+      <div>
+        <span class="badge"><span class="dot"></span> Online</span>
+        <h1>Panel de Diagnóstico</h1>
+        <p class="subtitle">Arquitectura separada: HTML + CSS + JS</p>
+      </div>
+      <button id="theme-toggle" class="btn-secondary" type="button">
+        Modo claro
+      </button>
+    </header>
 
-  <script>
-    const btn = document.getElementById("btn-test");
-    const contadorEl = document.getElementById("contador");
-    const horaEl = document.getElementById("hora");
+    <main class="grid">
+      <!-- Tarjeta 1: Info del entorno -->
+      <section class="card">
+        <h2>Entorno actual</h2>
+        <ul class="info-list">
+          <li><span>Host:</span> <strong id="env-host">-</strong></li>
+          <li><span>Protocolo:</span> <strong id="env-protocol">-</strong></li>
+          <li><span>Resolución:</span> <strong id="env-res">-</strong></li>
+          <li><span>Hora local:</span> <strong id="env-time">-</strong></li>
+        </ul>
+      </section>
 
-    let clics = 0;
+      <!-- Tarjeta 2: Prueba de Fetch -->
+      <section class="card">
+        <h2>Prueba de red (Fetch API)</h2>
+        <p class="muted">Verifica que el navegador pueda consumir APIs externas.</p>
+        <button id="btn-fetch" class="btn-primary" type="button">
+          Consultar estado
+        </button>
+        <pre id="fetch-result" class="code-box">Esperando petición...</pre>
+      </section>
 
-    btn.addEventListener("click", () => {
-      clics++;
-      contadorEl.textContent = clics;
-      btn.textContent = clics === 1 ? "¡JS funcionando!" : `¡Clic #${clics}!`;
-    });
+      <!-- Tarjeta 3: Checklist con localStorage -->
+      <section class="card card-full">
+        <h2>Checklist de despliegue (localStorage)</h2>
+        <form id="todo-form" class="todo-form">
+          <input
+            type="text"
+            id="todo-input"
+            placeholder="Ej: Probar ruta personalizada..."
+            required
+          />
+          <button class="btn-primary" type="submit">Agregar</button>
+        </form>
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
+    </main>
+  </div>
 
-    function actualizarHora() {
-      const ahora = new Date();
-      horaEl.textContent = `Hora local: ${ahora.toLocaleTimeString()}`;
-    }
-
-    actualizarHora();
-    setInterval(actualizarHora, 1000);
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
